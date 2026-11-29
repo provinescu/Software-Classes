@@ -110,7 +110,7 @@ TR and Wek+TR editions require more CPU resources than Standard and Wek editions
 
 `late` messages may appear when audio-server latency is too low or the processing load is high.
 
-Messages such as `node not found`, `late`, or `buffer` may occasionally be non-critical when audio and controls continue to work normally.
+Messages such as `node not found`, `late`, or `buffer` may occasionally be non-critical, audio and controls continue to work normally.
 
 ## Documentation
 
