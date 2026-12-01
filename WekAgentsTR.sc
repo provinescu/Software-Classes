@@ -1308,8 +1308,6 @@ Preset Wek",
 						"/Applications/WekAgentsTR.app/Contents/Resources/Resources/sounds/Special/RissetPercu.aiff",
 						"/Applications/WekAgentsTR.app/Contents/Resources/Resources/sounds/Special/CordeMetal.aiff",
 						"/Applications/WekAgentsTR.app/Contents/Resources/Resources/sounds/Special/Roach.wav",
-						"/Applications/WekAgentsTR.app/Contents/Resources/Resources/sounds/Special/Synth 1.wav",
-						"/Applications/WekAgentsTR.app/Contents/Resources/Resources/sounds/Special/Synth 2.wav",
 						// Free Buffer different time
 						"/Applications/WekAgentsTR.app/Contents/Resources/Resources/sounds/Buffer/100milliseconde.wav",
 						"/Applications/WekAgentsTR.app/Contents/Resources/Resources/sounds/Buffer/64samples.wav",
@@ -8634,8 +8632,8 @@ foncSynthOut.value(main, panLo, panHi, envelope, dureesample, ambisonic, amp, am
 					var frames, input, writePos, phaseA, phaseB, readPosA, readPosB, winA, winB, sigA, sigB, envelope, pitchRatio=1.0, buf, writeOld, writeSignal,safety;
 					// Set input
 					input = In.ar(in, 1);
-					buf = LocalBuf(s.sampleRate * BufDur.kr(buffer), 1);
-					frames = BufFrames.kr(buf);
+					//buf = LocalBuf(s.sampleRate * BufDur.kr(buffer), 1);
+					frames = BufFrames.kr(buffer);
 					// Set Rate Freq
 					pitchRatio=2**rate.cpsoct;
 					dureesample=BufDur.kr(buffer)/rate;dureesample=dureesample+(loop*(duree-dureesample));dureesample=clip2(duree,dureesample);

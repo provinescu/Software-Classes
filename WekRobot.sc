@@ -956,8 +956,6 @@ Preset Wek",
 						"/Applications/WekRobot.app/Contents/Resources/Resources/sounds/Special/RissetPercu.aiff",
 						"/Applications/WekRobot.app/Contents/Resources/Resources/sounds/Special/CordeMetal.aiff",
 						"/Applications/WekRobot.app/Contents/Resources/Resources/sounds/Special/Roach.wav",
-						"/Applications/WekRobot.app/Contents/Resources/Resources/sounds/Special/Synth 1.wav",
-						"/Applications/WekRobot.app/Contents/Resources/Resources/sounds/Special/Synth 2.wav",
 						// Free Buffer different time
 						"/Applications/WekRobot.app/Contents/Resources/Resources/sounds/Buffer/100milliseconde.wav",
 						"/Applications/WekRobot.app/Contents/Resources/Resources/sounds/Buffer/64samples.wav",
@@ -7775,8 +7773,8 @@ if(~flagMidiOut == 'on' and: {~canalMidiOutInstr.wrapAt(i).value >= 0}, {
 					var main, envelope, dureesample, ambisonic;
 					var frames, input, writePos, phaseA, phaseB, readPosA, readPosB, winA, winB, sigA, sigB, pitchRatio=1.0, buf, writeOld, writeSignal,safety;
 					input = In.ar(in, 1);
-					buf = LocalBuf(s.sampleRate * BufDur.kr(buffer), 1);
-					frames = BufFrames.kr(buf);
+					//buf = LocalBuf(s.sampleRate * BufDur.kr(buffer), 1);
+					frames = BufFrames.kr(buffer);
 					// Set Rate Freq
 					pitchRatio=2**freqRate.cpsoct;
 					dureesample=BufDur.kr(buffer)/pitchRatio;dureesample=dureesample+(loop*(duree-dureesample));dureesample=clip2(duree,dureesample);

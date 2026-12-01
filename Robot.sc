@@ -917,8 +917,6 @@ ysxdcvgbhnjm,l.e-		Musical Keys.
 						"/Applications/Robot.app/Contents/Resources/Resources/sounds/Special/RissetPercu.aiff",
 						"/Applications/Robot.app/Contents/Resources/Resources/sounds/Special/CordeMetal.aiff",
 						"/Applications/Robot.app/Contents/Resources/Resources/sounds/Special/Roach.wav",
-						"/Applications/Robot.app/Contents/Resources/Resources/sounds/Special/Synth 1.wav",
-						"/Applications/Robot.app/Contents/Resources/Resources/sounds/Special/Synth 2.wav",
 						// Free Buffer different time
 						"/Applications/Robot.app/Contents/Resources/Resources/sounds/Buffer/100milliseconde.wav",
 						"/Applications/Robot.app/Contents/Resources/Resources/sounds/Buffer/64samples.wav",
@@ -7691,8 +7689,8 @@ if(~flagMidiOut == 'on' and: {~canalMidiOutInstr.wrapAt(i).value >= 0}, {
 				var writeOld, writeSignal;
 
 				input = LeakDC.ar(In.ar(in, 1));
-				buf = LocalBuf((SampleRate.ir * BufDur.kr(buffer).max(0.02)).ceil, 1).clear;
-				frames = BufFrames.kr(buf).max(64);
+				//buf = LocalBuf((SampleRate.ir * BufDur.kr(buffer).max(0.02)).ceil, 1).clear;
+				frames = BufFrames.kr(buffer).max(64);
 
 				pitchBase = (2 ** freqRate.cpsoct).max(0.0001);
 				dureesample = BufDur.kr(buffer) / pitchBase;
@@ -7716,9 +7714,9 @@ if(~flagMidiOut == 'on' and: {~canalMidiOutInstr.wrapAt(i).value >= 0}, {
 
 				writePos = Phasor.ar(0, 1, 0, frames);
 				// BufWr explicite : overdub equivalent a RecordBuf.
-				writeOld = BufRd.ar(1, buf, writePos, loop: 1, interpolation: 1);
+				writeOld = BufRd.ar(1, buffer, writePos, loop: 1, interpolation: 1);
 				writeSignal = (input * recLevel) + (writeOld * preLevel);
-				BufWr.ar(writeSignal, buf, writePos, loop: 1);
+				BufWr.ar(writeSignal, buffer, writePos, loop: 1);
 
 				// V2 : marge dynamique selon la vitesse de lecture.
 				safety = (
@@ -7732,12 +7730,12 @@ if(~flagMidiOut == 'on' and: {~canalMidiOutInstr.wrapAt(i).value >= 0}, {
 				winB = 0.5 - (0.5 * cos(2pi * phaseB / frames));
 
 				// Lecture dans le buffer local qui recoit effectivement l'entree.
-				sigA = HPbufRd.ar(1, buf, readPosA, seuil: 1, sensibilite: 1, interp: 4) * winA;
-				sigB = HPbufRd.ar(1, buf, readPosB, seuil: 1, sensibilite: 1, interp: 4) * winB;
+				sigA = HPbufRd.ar(1, buffer, readPosA, seuil: 1, sensibilite: 1, interp: 4) * winA;
+				sigB = HPbufRd.ar(1, buffer, readPosB, seuil: 1, sensibilite: 1, interp: 4) * winB;
 
 				startup = Line.kr(
 					0, 1,
-					BufDur.kr(buf).min(0.05).max(safety / SampleRate.ir).max(0.005)
+					BufDur.kr(buffer).min(0.05).max(safety / SampleRate.ir).max(0.005)
 				);
 				main = LeakDC.ar(LPF.ar(HPF.ar(LeakDC.ar(sigA + sigB), 10), 12544)) * startup;
 				main = Limiter.ar(main, 0.99, 0.003);

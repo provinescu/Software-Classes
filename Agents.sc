@@ -1162,8 +1162,6 @@ G                       Init Genome Agent (solo).
 						"/Applications/Agents.app/Contents/Resources/Resources/sounds/Special/RissetPercu.aiff",
 						"/Applications/Agents.app/Contents/Resources/Resources/sounds/Special/CordeMetal.aiff",
 						"/Applications/Agents.app/Contents/Resources/Resources/sounds/Special/Roach.wav",
-						"/Applications/Agents.app/Contents/Resources/Resources/sounds/Special/Synth 1.wav",
-						"/Applications/Agents.app/Contents/Resources/Resources/sounds/Special/Synth 2.wav",
 						// Free Buffer different time
 						"/Applications/Agents.app/Contents/Resources/Resources/sounds/Buffer/100milliseconde.wav",
 						"/Applications/Agents.app/Contents/Resources/Resources/sounds/Buffer/64samples.wav",
@@ -8119,8 +8117,8 @@ G                       Init Genome Agent (solo).
 				var writeOld, writeSignal;
 
 				input = LeakDC.ar(In.ar(in, 1));
-				buf = LocalBuf((SampleRate.ir * BufDur.kr(buffer).max(0.02)).ceil, 1).clear;
-				frames = BufFrames.kr(buf).max(64);
+				//buf = LocalBuf((SampleRate.ir * BufDur.kr(buffer).max(0.02)).ceil, 1).clear;
+				frames = BufFrames.kr(buffer).max(64);
 
 				pitchRatio = Lag.kr((2 ** rate.cpsoct) * reverse, 0.03);
 				dureesample = BufDur.kr(buffer) / rate.abs.max(0.0001);
@@ -8145,9 +8143,9 @@ G                       Init Genome Agent (solo).
 
 				writePos = Phasor.ar(0, 1, 0, frames);
 				// BufWr explicite : overdub equivalent a RecordBuf.
-				writeOld = BufRd.ar(1, buf, writePos, loop: 1, interpolation: 1);
+				writeOld = BufRd.ar(1, buffer, writePos, loop: 1, interpolation: 1);
 				writeSignal = (input * recLevel) + (writeOld * preLevel);
-				BufWr.ar(writeSignal, buf, writePos, loop: 1);
+				BufWr.ar(writeSignal, buffer, writePos, loop: 1);
 
 				// V2 : marge dynamique selon la vitesse de lecture.
 				safety = (
@@ -8160,12 +8158,12 @@ G                       Init Genome Agent (solo).
 				winA = 0.5 - (0.5 * cos(2pi * phaseA / frames));
 				winB = 0.5 - (0.5 * cos(2pi * phaseB / frames));
 
-				sigA = HPbufRd.ar(1, buf, readPosA, seuil: hp1, sensibilite: hp2, interp: 4) * winA;
-				sigB = HPbufRd.ar(1, buf, readPosB, seuil: hp1, sensibilite: hp2, interp: 4) * winB;
+				sigA = HPbufRd.ar(1, buffer, readPosA, seuil: hp1, sensibilite: hp2, interp: 4) * winA;
+				sigB = HPbufRd.ar(1, buffer, readPosB, seuil: hp1, sensibilite: hp2, interp: 4) * winB;
 
 				startup = Line.kr(
 					0, 1,
-					BufDur.kr(buf).min(0.05).max(safety / SampleRate.ir).max(0.005)
+					BufDur.kr(buffer).min(0.05).max(safety / SampleRate.ir).max(0.005)
 				);
 				main = LeakDC.ar(LPF.ar(HPF.ar(LeakDC.ar(sigA + sigB), 10), 12544)) * startup;
 				main = Limiter.ar(main, 0.99, 0.003);

@@ -1206,8 +1206,6 @@ G                       Init Genome Agent (solo).
 						"/Applications/AgentsTR.app/Contents/Resources/Resources/sounds/Special/RissetPercu.aiff",
 						"/Applications/AgentsTR.app/Contents/Resources/Resources/sounds/Special/CordeMetal.aiff",
 						"/Applications/AgentsTR.app/Contents/Resources/Resources/sounds/Special/Roach.wav",
-						"/Applications/AgentsTR.app/Contents/Resources/Resources/sounds/Special/Synth 1.wav",
-						"/Applications/AgentsTR.app/Contents/Resources/Resources/sounds/Special/Synth 2.wav",
 						// Free Buffer different time
 						"/Applications/AgentsTR.app/Contents/Resources/Resources/sounds/Buffer/100milliseconde.wav",
 						"/Applications/AgentsTR.app/Contents/Resources/Resources/sounds/Buffer/64samples.wav",
@@ -8200,8 +8198,8 @@ G                       Init Genome Agent (solo).
 					var frames, input, writePos, phaseA, phaseB, readPosA, readPosB, winA, winB, sigA, sigB, envelope, pitchRatio=1.0, buf, writeOld, writeSignal,safety;
 					// Set input
 					input = In.ar(in, 1);
-					buf = LocalBuf(s.sampleRate * BufDur.kr(buffer), 1);
-					frames = BufFrames.kr(buf);
+					//buf = LocalBuf(s.sampleRate * BufDur.kr(buffer), 1);
+					frames = BufFrames.kr(buffer);
 					// Set Rate Freq
 					pitchRatio=2**rate.cpsoct;
 					dureesample=BufDur.kr(buffer)/rate;dureesample=dureesample+(loop*(duree-dureesample));dureesample=clip2(duree,dureesample);
