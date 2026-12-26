@@ -8553,6 +8553,7 @@ foncSynthOut.value(main, panLo, panHi, envelope, dureesample, ambisonic, amp, am
 					offset = if(controlF.value <= 0.01 , offset, Logistic.kr(controlF*4, 1, Rand(0, 1)));
 					// Main Synth
 					main = HPplayBuf.ar(1,buffer, SinOsc.kr(controlA*dureesample.reciprocal*10, mul: controlD, add: rate), 0, BufFrames.kr(buffer)*offset,loop, antiClick1, antiClick2);
+					foncSynthOut.value(main, panLo, panHi, envelope, dureesample, ambisonic, amp, ampreal, out, buseffets, busverb);// Out
 			}).send(s);
 
 			SynthDef("HPtGrains",
